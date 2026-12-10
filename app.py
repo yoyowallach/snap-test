@@ -5,6 +5,7 @@ app = Flask(__name__)
 @app.route("/ping", methods = ["GET", "POST"])
 def handle_ping():
     query_msg = request.args.get("message")
+    print("endpoint hit")
     if query_msg == "ping":
         return "pong"
 
