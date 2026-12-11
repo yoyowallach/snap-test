@@ -4,7 +4,7 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
-image = 0
+image = ""
 
 @app.route("/ping", methods=["GET", "POST"])
 def handle_ping():
@@ -15,14 +15,15 @@ def handle_ping():
 
 @app.route("/store", methods=["GET", "POST"])
 def store_image():
-    image = request.args.get("message")
-    print(image)
-    print("recieved")
-    return "done"
+    global image
+    payload = request.get_data(as_text=True)
 
-@app.route("/recieve", methods=["GET"])
-def send_image():
-    return image
+    if payload:
+        image = payload
+        print("Received payload length:", len(image))
+        return "done"
+
+    return "empty payload", 400
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
