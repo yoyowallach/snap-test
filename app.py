@@ -11,26 +11,12 @@ def handle_ping():
         return "pong"
     return "Message not recognized"
 
-@app.route("/score", methods=["GET", "POST"])
-def score():
-    anwser = query_msg=request.args.get("anwser")
-    prompt = query_msg=request.args.get("prompt")
-
-    if prompt == "name a state":
-        if anwser.lower() in ["california", "texas", "florida"]:
-            return "Plankton"
-        elif anwser.lower() in ["ohio", "michigan"]:
-            return "Too Clever"
-        elif anwser.lower() in ["south dakota", "north dakota", "south carolina", "north carolina", "virginia", "west virginia"]:
-            return "Schooler"
-        elif anwser.lower() in ["oregon", "washington", "nevada", "utah"]:
-            return "Rare"
-        elif anwser.lower() in ["iowa", "conneticut"]:
-            return "Deep Cut"
-        elif anwser.lower() in ["rhode island"]:
-            return "One in a Krillion"
-        else:
-            return "No Catch"
+@app.route("/store", methods=["GET", "POST"])
+def store_image():
+    image = request.args.get("message")
+    print(image)
+    print("recieved")
+    return "done"
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
