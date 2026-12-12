@@ -79,7 +79,7 @@ def queue():
             break
     return "GO"
 
-@app.route("/test/react/reset_queue", method = ["POST"])
+@app.route("/test/react/reset_queue", methods = ["POST"])
 def reset_react_queue():
     global queue_status
     queue_status = [0, 0]
