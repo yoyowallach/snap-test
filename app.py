@@ -1,3 +1,5 @@
+import random
+
 from flask import Flask, request
 from flask_cors import CORS
 
@@ -30,6 +32,10 @@ def get_image():
     if image:
         return image, 200, {"Content-Type": "application/json"}
     return "[]", 200, {"Content-Type": "application/json"}
+
+@app.route("/test/react/assign_time", methods=["GET"])
+def assign_time():
+    return random.randint(1, 10)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
