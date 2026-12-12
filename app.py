@@ -9,6 +9,7 @@ CORS(app)
 image = ""
 status = 0
 round_wait = 0
+queue_status = [0, 0]
 
 
 @app.route("/ping", methods=["GET", "POST"])
@@ -59,6 +60,25 @@ def assign_time():
 def get_time():
     global round_wait
     return str(round_wait)
+
+@app.route("/test/react/queue_round", methods=["POST", "GET"])
+def queue():
+    player_number = request.args.get("player")
+    global queue_status
+    # goal: send "GO" when both players queued
+    # when a player pings the url with their number
+    # change in status variable
+    # wait until the status is changed and then return "GO"
+    if player_number == 1:
+        queue_status[0] = 1
+    elif player_number == 2:
+        queue_status[1] = 1
+
+    while True:
+        if queue_status == [1, 1]:
+            break
+    return "GO"
+
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
