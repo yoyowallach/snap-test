@@ -8,6 +8,7 @@ CORS(app)
 
 image = ""
 
+
 @app.route("/ping", methods=["GET", "POST"])
 def handle_ping():
     query_msg = request.args.get("message")
@@ -32,6 +33,10 @@ def get_image():
     if image:
         return image, 200, {"Content-Type": "application/json"}
     return "[]", 200, {"Content-Type": "application/json"}
+
+@app.route("/test/room/join/<player_number>", methods = ["GET", "POST"])
+def join_room():
+    return str(player_number)
 
 @app.route("/test/react/assign_time", methods=["GET"])
 def assign_time():
