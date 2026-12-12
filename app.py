@@ -8,6 +8,7 @@ CORS(app)
 
 image = ""
 status = 0
+round_wait = 0
 
 
 @app.route("/ping", methods=["GET", "POST"])
@@ -48,9 +49,13 @@ def reset():
     status = 0
     return "reset"
 
-@app.route("/test/react/assign_time", methods=["GET"])
+@app.route("/test/react/assign_time", methods=["POST"])
 def assign_time():
-    return str(random.randint(3, 10))
+    round_wait = random.randint(3, 10)
+
+@app.route("/test/react/get_time", methods=["GET"])
+def get_time():
+    return str(round_wait)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
