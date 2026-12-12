@@ -49,12 +49,15 @@ def reset():
     status = 0
     return "reset"
 
-@app.route("/test/react/assign_time", methods=["POST"])
+@app.route("/test/react/assign_time", methods=["POST", "GET"])
 def assign_time():
+    global round_wait
     round_wait = random.randint(3, 10)
+    return "assigned"
 
 @app.route("/test/react/get_time", methods=["GET"])
 def get_time():
+    global round_wait
     return str(round_wait)
 
 if __name__ == "__main__":
