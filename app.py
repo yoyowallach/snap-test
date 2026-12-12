@@ -45,7 +45,7 @@ def join_room():
     return str(status)
 
 @app.route("/test/room/reset", methods = ["POST", "GET"])
-def reset():
+def reset_room():
     global status
     status = 0
     return "reset"
@@ -79,6 +79,10 @@ def queue():
             break
     return "GO"
 
+@app.route("/test/react/reset_queue", method = ["POST"])
+def reset_react_queue():
+    global queue_status
+    queue_status = [0, 0]
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
