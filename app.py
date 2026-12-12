@@ -25,5 +25,11 @@ def store_image():
 
     return "empty payload", 400
 
+@app.route("/get", methods=["GET"])
+def get_image():
+    if image:
+        return image, 200, {"Content-Type": "application/json"}
+    return "[]", 200, {"Content-Type": "application/json"}
+
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
