@@ -7,6 +7,7 @@ app = Flask(__name__)
 CORS(app)
 
 image = ""
+status = 0
 
 
 @app.route("/ping", methods=["GET", "POST"])
@@ -34,9 +35,18 @@ def get_image():
         return image, 200, {"Content-Type": "application/json"}
     return "[]", 200, {"Content-Type": "application/json"}
 
-@app.route("/test/room/join/<player_number>", methods = ["GET", "POST"])
+@app.route("/test/room/join/", methods = ["GET", "POST"])
 def join_room():
-    return str(player_number)
+    # player_number = request.args.get("player")
+    global status
+    status += 1
+    return str(status)
+
+@app.route("/test/room/reset", methods = ["POST", "GET"])
+def reset():
+    global status
+    status = 0
+    return "reset"
 
 @app.route("/test/react/assign_time", methods=["GET"])
 def assign_time():
