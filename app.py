@@ -35,7 +35,7 @@ def get_image():
 
 @app.route("/test/react/assign_time", methods=["GET"])
 def assign_time():
-    return random.randint(1, 10)
+    return str(random.randint(3, 10))
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
