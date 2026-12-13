@@ -17,10 +17,7 @@ react_wins = [0, 0]
 
 @app.route("/ping", methods=["GET", "POST"])
 def handle_ping():
-    query_msg = request.args.get("message")
-    if query_msg == "ping":
-        return "pong"
-    return "Message not recognized"
+    return "pong"
 
 @app.route("/store", methods=["GET", "POST"])
 def store_image():
