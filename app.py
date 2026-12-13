@@ -82,7 +82,7 @@ def reset_react_queue():
     ready_players = set()
     return "reset"
 
-@app.route("test/react/log_score", methods = ["POST"])
+@app.route("/test/react/log_score", methods = ["POST"])
 def log_score():
     global react_winner, react_wins
     player_number = request.args.get('player')
