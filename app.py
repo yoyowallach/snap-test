@@ -112,5 +112,10 @@ def reset_react_score():
     react_wins = [0, 0]
     return "reset"
 
+@app.route("/test/react/get_wins", methods = ["GET"])
+def get_reace_wins():
+    global react_wins
+    return f"{react_wins[0]}{react_wins[1]}"
+
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
