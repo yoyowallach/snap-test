@@ -10,6 +10,8 @@ image = ""
 status = 0
 round_wait = 0
 ready_players = set()
+react_winner = 0
+react_wins = [0, 0]
 
 
 @app.route("/ping", methods=["GET", "POST"])
@@ -63,12 +65,13 @@ def get_time():
 
 @app.route('/test/react/queue_round', methods=['POST', 'GET'])
 def queue():
-    global ready_players
+    global ready_players, react_winner
     player_number = request.args.get('player')
     if player_number in ('1', '2'):
         ready_players.add(player_number)
 
     if len(ready_players) == 2:
+        react_winner = 0
         return 'GO'
     
     return 'WAITING'    
@@ -77,6 +80,26 @@ def queue():
 def reset_react_queue():
     global ready_players
     ready_players = set()
+    return "reset"
+
+@app.route("test/react/log_score", methods = ["POST"])
+def log_score():
+    global react_winner, react_wins
+    player_number = request.args.get('player')
+    if react_winner == 0:
+        react_winner = player_number
+        if player_number == 1:
+            react_wins[0] += 1
+        else:
+            react_wins[1] += 1
+        return str(player_number)
+    else:
+        return str(react_winner)
+
+@app.route("/test/react/reset_wins", methods = ["POST"])
+def reset_react_score():
+    global react_wins
+    react_wins = [0, 0]
     return "reset"
 
 if __name__ == "__main__":
