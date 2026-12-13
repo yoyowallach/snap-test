@@ -63,8 +63,8 @@ def get_time():
 
 @app.route('/test/react/queue_round', methods=['POST', 'GET'])
 def queue():
+    global ready_players
     player_number = request.args.get('player')
-
     if player_number in ('1', '2'):
         ready_players.add(player_number)
 
@@ -75,8 +75,8 @@ def queue():
 
 @app.route("/test/react/reset_queue", methods = ["POST"])
 def reset_react_queue():
-    global queue_status
-    queue_status = set()
+    global ready_players
+    ready_players = set()
     return "reset"
 
 if __name__ == "__main__":
