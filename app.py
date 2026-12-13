@@ -76,7 +76,7 @@ def queue():
 @app.route("/test/react/reset_queue", methods = ["POST"])
 def reset_react_queue():
     global queue_status
-    queue_status = [0, 0]
+    queue_status = set()
     return "reset"
 
 if __name__ == "__main__":
