@@ -61,6 +61,7 @@ def assign_time():
 def assign_location():
     global balloon_location
     balloon_location = [str(random.randint(-180, 180)), str(random.randint(-90, 90))]
+    return "assigned"
 
 @app.route("/test/react/get_info", methods=["GET"])
 def get_time():
