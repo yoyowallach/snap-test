@@ -13,6 +13,7 @@ ready_players = set()
 pressed_players = set()
 react_winner = 0
 react_wins = [0, 0]
+balloon_location = [0, 0]
 
 
 @app.route("/ping", methods=["GET", "POST"])
@@ -56,10 +57,15 @@ def assign_time():
     round_wait = random.randint(3, 10)
     return "assigned"
 
-@app.route("/test/react/get_time", methods=["GET"])
+@app.route("/test/react/assign_location", methods=["POST"])
+def assign_location():
+    global balloon_location
+    balloon_location = [str(random.randint(-180, 180)), str(random.randint(-90, 90))]
+
+@app.route("/test/react/get_info", methods=["GET"])
 def get_time():
-    global round_wait
-    return str(round_wait)
+    global round_wait, balloon_location
+    return [str(round_wait), balloon_location[0], balloon_location[1]]
 
 @app.route('/test/react/queue_round', methods=['POST', 'GET'])
 def queue():
