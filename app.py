@@ -113,7 +113,7 @@ def reset_react_score():
     return "reset"
 
 @app.route("/test/react/get_wins", methods = ["GET"])
-def get_reace_wins():
+def get_react_wins():
     global react_wins
     return f"{react_wins[0]}{react_wins[1]}"
 
