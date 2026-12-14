@@ -124,7 +124,9 @@ def get_react_wins():
 
 @app.route("/test/tag/sendxy", methods=["POST"])
 def send_tag_location():
-    return ""
+    player = request.args.get("player")
+    global tag_location
+    return [str(tag_location[player-1][0]), str(tag_location[player-1][1])]
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
