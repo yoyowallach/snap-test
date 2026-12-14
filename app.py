@@ -117,6 +117,7 @@ def get_react_wins():
 
 @app.route("/test/tag/sendxy", methods=["POST"])
 def send_tag_location():
+    return ""
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
