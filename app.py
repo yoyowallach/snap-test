@@ -122,19 +122,19 @@ def get_react_wins():
     global react_wins
     return f"{react_wins[0]}{react_wins[1]}"
 
-@app.route("/test/react/sendxy", methods = ["POST"])
+@app.route("/test/tag/sendxy", methods = ["POST"])
 def send_tag_xy():
     player = request.args.get("player")
     xcor = request.args.get("x")
     ycor = request.args.get("y")
     global tag_location
-    tag_location[player-1] = [xcor, ycor]
+    tag_location[int(player)-1] = [xcor, ycor]
 
 @app.route("/test/tag/getxy", methods=["GET"])
 def send_tag_location():
     player = request.args.get("player")
     global tag_location
-    return [str(tag_location[player-1][0]), str(tag_location[player-1][1])]
+    return [str(tag_location[int(player)-1][0]), str(tag_location[int(player)-1][1])]
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
