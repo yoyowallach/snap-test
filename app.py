@@ -122,7 +122,7 @@ def get_react_wins():
     global react_wins
     return f"{react_wins[0]}{react_wins[1]}"
 
-@app.route("test/react/sendxy", methods = ["POST"])
+@app.route("/test/react/sendxy", methods = ["POST"])
 def send_tag_xy():
     player = request.args.get("player")
     xcor = request.args.get("x")
