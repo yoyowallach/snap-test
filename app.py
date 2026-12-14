@@ -13,6 +13,7 @@ ready_players = set()
 pressed_players = set()
 react_winner = 0
 react_wins = [0, 0]
+tag_location = [[0, 0], [0, 0]]
 
 
 @app.route("/ping", methods=["GET", "POST"])
@@ -113,6 +114,9 @@ def reset_react_score():
 def get_react_wins():
     global react_wins
     return f"{react_wins[0]}{react_wins[1]}"
+
+@app.route("/test/tag/sendxy", methods=["POST"])
+def send_tag_location():
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
