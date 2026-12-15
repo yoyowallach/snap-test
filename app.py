@@ -129,6 +129,7 @@ def send_tag_xy():
     ycor = request.args.get("y")
     global tag_location
     tag_location[int(player)-1] = [xcor, ycor]
+    return "done"
 
 @app.route("/test/tag/getxy", methods=["GET"])
 def send_tag_location():
