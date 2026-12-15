@@ -16,6 +16,7 @@ react_wins = [0, 0]
 balloon_location = [0, 0]
 tag_location = [[0, 0], [0, 0]]
 roles = ["", ""]
+tag_ready_players = set()
 
 
 @app.route("/ping", methods=["GET", "POST"])
@@ -158,6 +159,24 @@ def get_tag_roles():
     global roles
     player = request.args.get("player")
     return str(roles[player-1])
+
+@app.route("/test/tag/queue_round", methods=["POST", "GET"])
+def tag_queue():
+    global tag_ready_players
+    player_number = request.args.get("player")
+    if player_number in ("1", "2"):
+        tag_ready_players.add(player_number)
+
+    if len(tag_ready_players) == 2:
+        return "GO"
+
+    return "WAITING"
+
+@app.route("/test/tag/reset_queue", methods=["POST", "GET"])
+def reset_tag_queue():
+    global tag_ready_players
+    tag_ready_players = set()
+    return "reset"
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
