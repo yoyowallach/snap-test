@@ -15,6 +15,7 @@ react_winner = 0
 react_wins = [0, 0]
 balloon_location = [0, 0]
 tag_location = [[0, 0], [0, 0]]
+roles = ["", ""]
 
 
 @app.route("/ping", methods=["GET", "POST"])
@@ -131,11 +132,32 @@ def send_tag_xy():
     tag_location[int(player)-1] = [xcor, ycor]
     return "done"
 
+@app.route("/test/tag/reset_locations", methods=["POST"])
+def reset_tag_locations():
+    global tag_location
+    tag_location = [[0, 0], [0, 0]]
+
 @app.route("/test/tag/getxy", methods=["GET"])
 def send_tag_location():
     player = request.args.get("player")
     global tag_location
     return [str(tag_location[int(player)-1][0]), str(tag_location[int(player)-1][1])]
+
+@app.route("/test/tag/assign_roles", methods=["POST"])
+def assign_tag_roles():
+    global roles
+    randomnum = random.randint(1, 2)
+    if randomnum == 1:
+        roles = ["it", "runner"]
+    else:
+        roles = ["runner", "it"]
+    return "assigned"
+
+@app.route("/test/tag/get_role", methods = ["GET"])
+def get_tag_roles():
+    global roles
+    player = request.args.get("player")
+    return str(roles[player-1])
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
