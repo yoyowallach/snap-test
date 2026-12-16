@@ -174,12 +174,15 @@ def tag_queue():
 
 @app.route("/test/tag/caught", methods = ["GET"])
 def tag_caught():
-    p1 = [request.args.get("p1x"), request.args.get("p2x")]
-    p2 = [request.args.get("p2x"), request.args.get("p2x")]
-    mh_1 = int(p1[0]) - int(p2[0])
-    mh_2 = int(p1[1]) - int(p2[1])
-    mh = mh_1+mh_2
-    if abs(mh) <= 10:
+    global tag_location
+    p1x = request.args.get("p1x", tag_location[0][0])
+    p1y = request.args.get("p1y", tag_location[0][1])
+    p2x = request.args.get("p2x", tag_location[1][0])
+    p2y = request.args.get("p2y", tag_location[1][1])
+
+    mh_1 = abs(float(p1x) - float(p2x))
+    mh_2 = abs(float(p1y) - float(p2y))
+    if mh_1 + mh_2 <= 10:
         return "caught"
     else:
         return "not caught"
