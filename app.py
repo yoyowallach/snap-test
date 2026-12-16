@@ -182,7 +182,7 @@ def tag_caught():
 
     mh_1 = abs(float(p1x) - float(p2x))
     mh_2 = abs(float(p1y) - float(p2y))
-    if mh_1 + mh_2 <= 5:
+    if mh_1 + mh_2 <= 25:
         return "caught"
     else:
         return "not caught"
