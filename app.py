@@ -174,7 +174,8 @@ def tag_queue():
 
 @app.route("/test/tag/caught", methods = ["GET"])
 def tag_caught():
-    global tag_location
+    p1 = [request.args.get("p1x"), request.args.get("p2x")]
+    p2 = [request.args.get("p2x"), request.args.get("p2x")]
     mh_1 = int(tag_location[0][0]) - int(tag_location[1][0])
     mh_2 = int(tag_location[0][1]) - int(tag_location[1][1])
     mh = mh_1+mh_2
