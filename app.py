@@ -174,6 +174,7 @@ def tag_queue():
 
 @app.route("/test/tag/caught", methods = ["GET"])
 def tag_caught():
+    global tag_location
     mh_1 = tag_location[0][0] - tag_location[1][0]
     mh_2 = tag_location[0][1] - tag_location[1][1]
     mh = mh_1+mh_2
