@@ -172,6 +172,16 @@ def tag_queue():
 
     return "WAITING"
 
+@app.route("/test/tag/caught", methods = ["GET"])
+def tag_caught():
+    mh_1 = tag_location[0][0] - tag_location[1][0]
+    mh_2 = tag_location[0][1] - tag_location[1][1]
+    mh = mh_1+mh_2
+    if abs(mh) <= 10:
+        return "caught"
+    else:
+        return "not caught"
+
 @app.route("/test/tag/reset_queue", methods=["POST", "GET"])
 def reset_tag_queue():
     global tag_ready_players
