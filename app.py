@@ -158,7 +158,7 @@ def assign_tag_roles():
 def get_tag_roles():
     global roles
     player = request.args.get("player")
-    return str(roles[player-1])
+    return str(roles[int(player)-1])
 
 @app.route("/test/tag/queue_round", methods=["POST", "GET"])
 def tag_queue():
