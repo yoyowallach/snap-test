@@ -194,7 +194,7 @@ def reset_tag_queue():
     tag_ready_players = set()
     return "reset"
 
-@app.route("/test/tag/orbs/assign_locations")
+@app.route("/test/tag/orbs/assign_locations", methods=["POST"])
 def assign_orb_locations():
     global tag_orbs_locations
     tag_orbs_locations = []
@@ -203,10 +203,13 @@ def assign_orb_locations():
         tag_orbs_locations.append([str(random.randint(-180, 180)), str(random.randint(-90, 90)), "invis"])
     return "assigned"
 
-@app.route("/test/tag/orbs/get_orb_info")
+@app.route("/test/tag/orbs/get_orb_info", methods = ["GET"])
 def get_orb_info():
     global tag_orbs_locations
-    return tag_orbs_locations.pop(random.randrange(len(tag_orbs_locations)))
+    timer = request.args.get("timer")
+    rounded_time = round(timer/15)*15
+    index = rounded_time/15
+    return tag_orbs_locations[index]
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
