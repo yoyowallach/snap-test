@@ -206,7 +206,7 @@ def assign_orb_locations():
 @app.route("/test/tag/orbs/get_orb_info", methods = ["GET"])
 def get_orb_info():
     global tag_orbs_locations
-    timer = request.args.get("timer")
+    timer = int(request.args.get("timer"))
     print(f"timer: {timer}")
     rounded_time = round(timer/15)*15
     print(f"rounded time: {rounded_time}")
