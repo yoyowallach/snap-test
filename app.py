@@ -207,9 +207,12 @@ def assign_orb_locations():
 def get_orb_info():
     global tag_orbs_locations
     timer = request.args.get("timer")
+    print(f"timer: {timer}")
     rounded_time = round(timer/15)*15
+    print(f"rounded time: {rounded_time}")
     index = rounded_time/15
-    return tag_orbs_locations[index]
+    print(f"index: {index}")
+    return tag_orbs_locations[int(index)-1]
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
