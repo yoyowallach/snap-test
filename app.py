@@ -17,6 +17,7 @@ balloon_location = [0, 0]
 tag_location = [[0, 0], [0, 0]]
 roles = ["", ""]
 tag_ready_players = set()
+tag_orbs_locations = []
 
 
 @app.route("/ping", methods=["GET", "POST"])
@@ -192,6 +193,20 @@ def reset_tag_queue():
     global tag_ready_players
     tag_ready_players = set()
     return "reset"
+
+@app.route("/test/tag/orbs/assign_locations")
+def assign_orb_locations():
+    global tag_orbs_locations
+    tag_orbs_locations = []
+    for i in range (2):
+        tag_orbs_locations.append([str(random.randint(-180, 180)), str(random.randint(-90, 90)), "speed"])
+        tag_orbs_locations.append([str(random.randint(-180, 180)), str(random.randint(-90, 90)), "invis"])
+    return "assigned"
+
+@app.route("/test/tag/orbs/get_orb_info")
+def get_orb_info():
+    global tag_orbs_locations
+    return tag_orbs_locations.pop(random.randrange(len(tag_orbs_locations)))
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
